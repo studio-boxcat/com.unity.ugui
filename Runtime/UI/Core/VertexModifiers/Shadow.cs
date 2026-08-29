@@ -65,6 +65,16 @@ namespace UnityEngine.UI
             }
         }
 
+        public ShadowStyle Style
+        {
+            get => m_Style;
+            set
+            {
+                m_Style = value;
+                graphic?.SetVerticesDirty();
+            }
+        }
+
         public override void ModifyMesh(MeshBuilder mb)
         {
             var sm = new ShadowBuilder(m_EffectColor, m_UseGraphicAlpha);
